@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace Augmenta
@@ -16,6 +14,8 @@ namespace Augmenta
         public readonly string appName;
         public readonly string appVersion;
         public readonly string pluginVersion;
+        public Version serverSoftwareVersion { get; private set; } = new Version();
+
         private ProtocolOptions options;
         Status state = Status.Uninitialized;
 
@@ -50,6 +50,9 @@ namespace Augmenta
                     {
                         return;
                     }
+
+                    json.GetField(out string serverSoftwareVersionStr, "augmenta-version", "");
+                    serverSoftwareVersion = new Version(serverSoftwareVersionStr);
 
                     var worldJson = json["setup"];
                     SetupWorld(worldJson);
@@ -379,6 +382,7 @@ namespace Augmenta
         {
             Debug.Assert(state == Status.Alive || state == Status.WaitingForHandshake);
             state = Status.Uninitialized;
+            serverSoftwareVersion = new Version();
         }
 
         public ProtocolOptions GetOptions()
