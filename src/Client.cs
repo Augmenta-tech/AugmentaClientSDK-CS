@@ -301,6 +301,24 @@ namespace Augmenta
                 case AxisTransform.AxisMode.YUpLeftHanded:
                     axisTransformJson.AddField("axis", "y_up_left");
                     break;
+                case AxisTransform.AxisMode.XRightYForwardZUp:
+                    axisTransformJson.AddField("axis", "right_forward_up");
+                    break;
+                case AxisTransform.AxisMode.XRightYBackwardZUp:
+                    axisTransformJson.AddField("axis", "right_backward_up");
+                    break;
+                case AxisTransform.AxisMode.XRightYUpZBackward:
+                    axisTransformJson.AddField("axis", "right_up_backward");
+                    break;
+                case AxisTransform.AxisMode.XRightYUpZForward:
+                    axisTransformJson.AddField("axis", "right_up_forward");
+                    break;
+                case AxisTransform.AxisMode.XForwardYRightZUp:
+                    axisTransformJson.AddField("axis", "forward_right_up");
+                    break;
+                case AxisTransform.AxisMode.XLeftYUpXForward:
+                    axisTransformJson.AddField("axis", "left_up_forward");
+                    break;
             }
 
             switch (options.axisTransform.origin)

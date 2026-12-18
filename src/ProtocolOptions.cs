@@ -13,10 +13,19 @@ namespace Augmenta
     {
         public enum AxisMode
         {
+            // Legacy 
             ZUpRightHanded,
             ZUpLeftHanded,
             YUpRightHanded,
             YUpLeftHanded,
+
+            // New values
+            XRightYForwardZUp,
+            XRightYBackwardZUp,
+            XRightYUpZBackward,
+            XRightYUpZForward,
+            XForwardYRightZUp,
+            XLeftYUpXForward
         };
 
         public enum OriginMode
@@ -34,7 +43,7 @@ namespace Augmenta
             Normalized,
         };
 
-        public AxisMode axis = AxisMode.ZUpRightHanded;
+        public AxisMode axis = AxisMode.XRightYUpZForward;
         public OriginMode origin = OriginMode.BottomLeft;
         public bool flipX = false;
         public bool flipY = false;
